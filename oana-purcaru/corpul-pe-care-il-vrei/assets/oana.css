@@ -107,3 +107,13 @@ html:not(.nopin) .osc{height:100%}html:not(.nopin) .osc .osi{flex:1 1 auto;min-h
 
 @media (max-width:599px){.foot .fbig{font-size:14.5vw;padding:0 20px;overflow:hidden}.foot .fbig span:last-child{align-self:flex-start}}
 .ohchips+.hcta{margin-top:32px}@media (max-width:599px){.ohchips+.hcta{margin-top:28px}}
+
+/* transformation: three full, uncropped photos (30 Nov 2026) */
+.otr{padding:clamp(80px,9vw,130px) 0 clamp(60px,7vw,100px)}
+.otrg{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.otrg figure{margin:0}
+.otri{height:clamp(380px,46vw,620px);border-radius:12px;background:#fff;border:1.5px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.otri img{height:100%;width:100%;object-fit:contain;display:block}
+.otrg figcaption{margin-top:12px;font-size:15px;line-height:1.35;color:var(--ink,inherit)}
+.otrg figcaption b{display:block;font-family:A,sans-serif;font-weight:800;font-stretch:112%;font-size:17px;color:var(--main)}
+@media (max-width:640px){.otrg{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 8px;scroll-padding-inline:20px;scrollbar-width:none}.otrg figure{scroll-snap-align:start}.otri{height:460px}}

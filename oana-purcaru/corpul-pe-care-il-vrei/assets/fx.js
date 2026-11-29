@@ -95,16 +95,7 @@ if (!RM) { const dgs = $$('.dg');
   addEventListener('touchmove', e => { const t = e.touches[0]; if (t) feel(t.clientX, t.clientY); }, { passive: true });
   addEventListener('touchend', () => dgs.forEach(d => d.classList.remove('hot')), { passive: true }); }
 
-// ---- 8 breathing hero title: Archivo's width axis follows the cursor (desktop) or the scroll (phones)
-{ const ht = $('.ht');
-  if (ht && !RM) { let cur = 115, tgt = 115, run = false;
-    const tick = () => { cur += (tgt - cur) * .08; ht.style.fontStretch = cur.toFixed(1) + '%'; if (Math.abs(tgt - cur) > .05) requestAnimationFrame(tick); else run = false; };
-    const want = v => { tgt = v; if (!run) { run = true; requestAnimationFrame(tick); } };
-    if (FINE) { const hero = $('.hero');
-      hero.addEventListener('pointermove', e => want(104 + (e.clientX / innerWidth) * 21));
-      hero.addEventListener('pointerleave', () => want(115)); }
-    else addEventListener('scroll', () => { const k = Math.min(1, scrollY / (innerHeight * .8)); want(115 - k * 15); }, { passive: true });
-  } }
+// ---- 8 hero title: see app.js (letters lift near the cursor, handwriting accent), 30 Nov 2026
 
 // ---- section transition: shard sweep into "Oana" (approved 22 Nov 2026). The brand shard crosses the screen and
 // the section is revealed behind it, tied to the scroll.

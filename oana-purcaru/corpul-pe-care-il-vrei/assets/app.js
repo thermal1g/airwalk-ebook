@@ -189,12 +189,45 @@ if (cur && matchMedia('(hover:hover) and (pointer:fine)').matches && !RM) {
 // ---------- nav ----------
 { const nv = $('.nav'), solid = () => nv.classList.toggle('solid', scrollY > 60); addEventListener('scroll', solid, { passive: true }); solid(); }
 
+// ---------- hero title accent: "îl vrei." writes itself (mask strokes, like the signature), then breathes softly ----------
+{
+  const hw = $('.ht .acc .hw');
+  if (hw) {
+    const ps = $$('.hwb', hw), ls = ps.map(p => p.getTotalLength() + 1), tot = ls.reduce((a, b) => a + b, 0);
+    ps.forEach((p, i) => { p.style.strokeDasharray = ls[i] + ' ' + ls[i]; });
+    const draw = t => { let n = 0; ps.forEach((p, i) => { const k = Math.min(1, Math.max(0, (t * tot - n) / ls[i])); n += ls[i]; p.style.strokeDashoffset = ls[i] * (1 - k); }); };
+    if (RM || !window.gsap) draw(1);
+    else {
+      draw(0);
+      let started = false;
+      window.__hwStart = () => {
+        if (started) return; started = true;
+        const s = { t: 0 };
+        gsap.to(s, { t: 1, duration: 1.9, ease: 'power1.inOut', onUpdate: () => draw(s.t),
+          onComplete: () => gsap.to(hw, { scale: 1.035, duration: 1.7, ease: 'sine.inOut', yoyo: true, repeat: -1 }) });
+      };
+      setTimeout(() => window.__hwStart(), 9000);   // safety: never stays empty if the intro does not run
+    }
+  }
+  // letters of "Corpul pe care" lift gently near the cursor (desktop only)
+  const cs = $$('.ht .lw .c'), hero = $('.hero');
+  if (cs.length && hero && !RM && window.gsap && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    const qs = cs.map(c => ({ c, y: gsap.quickTo(c, 'y', { duration: .5, ease: 'power3.out' }), r: gsap.quickTo(c, 'rotation', { duration: .5, ease: 'power3.out' }) }));
+    hero.addEventListener('pointermove', e => {
+      qs.forEach(q => { const b = q.c.getBoundingClientRect(), dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2);
+        const k = Math.max(0, 1 - Math.hypot(dx, dy) / 170); q.y(-b.height * .16 * k * k); q.r(dx > 0 ? -4 * k : 4 * k); });
+    });
+    hero.addEventListener('pointerleave', () => qs.forEach(q => { q.y(0); q.r(0); }));
+  }
+}
+
 /* ---------- reduced motion: no reveals, only the interactions above ---------- */
 if (RM) { finishLoader(); return; }
 
 // ---------- loader -> hero intro ----------
 const intro = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } });
-intro.from('.ht .ln', { yPercent: 55, opacity: 0, rotate: 2.5, duration: 1.1, stagger: .12 })
+intro.from('.ht .lw .c', { yPercent: 115, rotate: 9, duration: 1, stagger: .035 })
+  .add(() => window.__hwStart && window.__hwStart(), .45)
   .from('.hero .tag', { y: 20, opacity: 0, duration: .7 }, '<.1')
   .from('.hpanel', { clipPath: 'polygon(100% 0,100% 0,100% 100%,100% 100%)', duration: 1.2, ease: 'expo.inOut' }, 0)
   .from('.hshards .g-l', { x: -9, duration: 1.3, ease: 'expo.out' }, .35)
