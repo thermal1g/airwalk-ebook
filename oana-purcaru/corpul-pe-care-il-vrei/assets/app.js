@@ -69,7 +69,7 @@ $$('.leg li').forEach(li => {
 $$('[data-fill]').forEach(el => { el.innerHTML = [...el.childNodes].map(n => n.nodeType === 3 ? n.textContent.split(/(\s+)/).map(w => w.trim() ? `<span class="w">${w}</span>` : w).join('') : `<span class="w">${n.outerHTML}</span>`).join('').trim(); });
 // native horizontal carousels: progress + coverflow tilt (touch / narrow)
 const chTrack = $('.chtrack');
-const setChProg = p => { const pr = $('.chprog'); if (!pr) return; pr.style.setProperty('--p', p); const n = Math.min(10, Math.max(1, Math.round(p * 9) + 1)); $('.cur-n', pr).textContent = String(n).padStart(2, '0'); };
+const setChProg = p => { const pr = $('.chprog'); if (!pr) return; pr.style.setProperty('--p', p); const N = document.querySelectorAll('.chtrack .chc:not(.end)').length || 8; const n = Math.min(N, Math.max(1, Math.round(p * (N - 1)) + 1)); $('.cur-n', pr).textContent = String(n).padStart(2, '0'); };
 const chHint = $('.chhint'), chP = $('.chp'), chX = $('.chx');
 const chStep = () => { const c = $('.chc', chTrack); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(chTrack).columnGap || 22) : 400; };
 const chState = p => { if (chP) chP.disabled = p < .01; if (chX) chX.disabled = p > .99; if (p > .03 && chHint) chHint.classList.add('gone'); };
