@@ -4,7 +4,7 @@
   const H = document.documentElement, P = window.PALS || [];
   let prev = H.dataset.preview === '1' || location.hash === '#preview'; try { prev = prev || sessionStorage.getItem('aw_prev') === '1'; } catch (e) {}
   const apply = (n, save) => {
-    if (!P.find(p => p[0] === n)) n = '1';
+    n = '1';   // only the V6 pages exist (30 Nov 2026); older palette pages removed
     H.dataset.pal = n;
     document.querySelectorAll('img[data-k]').forEach(i => { const s = `assets/pg/p${n}/${i.dataset.k}.webp`; if (!i.src.endsWith(s)) i.src = s; });
     const m = document.querySelector('meta[name=theme-color]'); const p = P.find(x => x[0] === n); if (m && p) m.content = p[4];

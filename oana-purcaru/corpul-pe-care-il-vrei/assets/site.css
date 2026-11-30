@@ -908,3 +908,8 @@ odo-x{display:inline-block;line-height:1}
 .ht .lw .c{display:inline-block;will-change:transform}
 .ht .lw .sp{display:inline-block;width:.26em}
 .ht .acc .hw{display:block;height:1.374em;width:auto;margin:-.277em 0;overflow:visible;filter:drop-shadow(0 10px 40px rgba(0,0,0,.35));transform-origin:12% 72%;will-change:transform}
+
+/* Whop checkout embed (30 Nov 2026) */
+.ck.ckw{background:#111;color:#e8e6e3;padding:18px;border:1px solid #2a2a2a}
+.ck.ckw .cksm{color:#a9a5a2;font-size:13px;line-height:1.45;margin-top:12px}
+#whop-checkout{min-height:420px}

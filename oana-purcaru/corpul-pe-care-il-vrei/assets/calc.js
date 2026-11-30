@@ -35,8 +35,8 @@ function run() {
   }
   if (bf != null) {
     count('bf', bf, 1);
-    const cats = sex === 'f' ? [[14, 'Nivel de competiție.'], [21, 'Atletic.'], [25, 'În formă.'], [32, 'Mediu.'], [99, 'Peste medie: aici ghidul face cea mai mare diferență.']]
-                             : [[6, 'Nivel de competiție.'], [14, 'Atletic.'], [18, 'În formă.'], [25, 'Mediu.'], [99, 'Peste medie: aici ghidul face cea mai mare diferență.']];
+    const cats = sex === 'f' ? [[14, 'Nivel de competiție.'], [21, 'Atletic.'], [25, 'În formă.'], [32, 'Mediu.'], [99, 'Peste medie.']]
+                             : [[6, 'Nivel de competiție.'], [14, 'Atletic.'], [18, 'În formă.'], [25, 'Mediu.'], [99, 'Peste medie.']];
     o('bfcat').textContent = cats.find(([m]) => bf < m)[1];
     sec.querySelector('.gval').style.strokeDashoffset = String(1 - Math.min(1, bf / 45));
   }
