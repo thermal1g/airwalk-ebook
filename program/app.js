@@ -460,7 +460,7 @@ if (!RM && matchMedia('(hover:hover) and (pointer:fine)').matches) {
       <div class='rx1'><i class='box'></i><span class='tag'><b>0</b> ${RO ? 'urmăritori' : 'followers'} <em>✓</em></span><span class='rng'>35.000 – 500.000</span></div>
       <div class='rx2'>${qs.map((q, i) => `<div class='bub' style='--i:${i}'><i></i><div><b>${nm[i]}</b><span>${q}</span></div></div>`).join('')}</div>
       <div class='rx3'><img src='${base}p17.webp' alt=''><span>${RO ? 'Metoda ta, cu cifrele tale' : 'Your method, your numbers'}</span></div>
-      <div class='rx4'><div class='ghost'><span>+</span></div><b>${RO ? 'Ghidul tău' : 'Your guide'}</b><small>${RO ? 'încă nu există' : 'doesn’t exist yet'}</small></div>`;
+      <div class='rx4'><div class='ghost'><span>+</span></div><b>${RO ? 'Cartea ta' : 'Your guide'}</b><small>${RO ? 'încă nu există' : 'doesn’t exist yet'}</small></div>`;
     scr.appendChild(rx);
     const num = $('.rx1 b', rx); let cur = -1, tw = null;
     const set = i => {

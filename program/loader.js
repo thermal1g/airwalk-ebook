@@ -340,7 +340,7 @@ function V23(cv, solid, frontUrl) {
 function V4(cv, { steps, head, scrollUrl, lang }) {
   // big type sliding behind the phone: three rows, alternate directions (outline / solid / red outline)
   const RO4 = lang === 'ro';
-  const ROWS4 = RO4 ? [['TU VORBEȘTI', 'NOI CONSTRUIM PRODUSUL'], ['DE LA CE ȘTII', 'LA UN GHID CARE SE VINDE'], ['CREATORI', 'GHIDURI', 'LANSĂRI']]
+  const ROWS4 = RO4 ? [['TU VORBEȘTI', 'NOI CONSTRUIM PRODUSUL'], ['DE LA CE ȘTII', 'LA O CARTE CARE SE VINDE'], ['CREATORI', 'CĂRȚI', 'LANSĂRI']]
                     : [['YOU TALK', 'WE BUILD THE PRODUCT'], ['FROM WHAT YOU KNOW', 'TO A GUIDE THAT SELLS'], ['CREATORS', 'GUIDES', 'LAUNCHES']];
   const rowW = [];
   function buildRow(words, ri, fs, gap) {
