@@ -388,5 +388,10 @@ try{
  c.create("checkout").mount("#whop-checkout");
 }catch(e){document.getElementById("whop-checkout").innerHTML='<p><a class="btn" href="https://whop.com/checkout/plan_DJHOV3zg8g2AN/">Cumpără ghidul · 130 lei</a></p>'}
 </script>
-</body>
+<script id='aw-co'>/* begin_checkout once per page view: on a buy button OR when the embedded Whop checkout comes into view (most buyers scroll to it). Sent only after cookie consent (gtag exists only then). The value is read from the price shown on the page, so it follows a price change. */
+(()=>{let sent=false;const box=document.getElementById('whop-checkout');
+const price=()=>{const t=(document.querySelector('.sticky .ph')||{}).textContent||'';const v=parseFloat(t.replace(/[^0-9,.]/g,'').replace(',','.'));return isNaN(v)?undefined:v};
+const fire=how=>{if(sent||typeof window.gtag!=='function'||!window.awTrack)return;sent=true;const v=price();awTrack('begin_checkout',{currency:'RON',value:v,method:how,items:[{item_id:'plan_DJHOV3zg8g2AN',item_name:'Corpul pe care îl vrei',price:v,quantity:1}]})};
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#cumpara"],a[href^="https://whop.com/checkout/"]'))fire('button')});
+if(box&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))fire('scroll');if(sent)io.disconnect()},{threshold:.3});io.observe(box)}})()</script></body>
 </html>

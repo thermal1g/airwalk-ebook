@@ -384,5 +384,9 @@ try{
  c.create("checkout").mount("#whop-checkout");
 }catch(e){document.getElementById("whop-checkout").innerHTML='<p><a class="btn" href="https://whop.com/checkout/plan_gcs7cNuzIH0az/">Cumpără ghidul</a></p>'}
 </script>
-<script id='aw-co'>document.addEventListener('click',e=>{const a=e.target.closest('a[href="#cumpara"],a[href="#buy"]');if(a&&window.awTrack)awTrack('begin_checkout',{currency:'RON'})})</script></body>
+<script id='aw-co'>/* begin_checkout once per page view: on the buy button OR when the embedded Whop checkout comes into view (most buyers scroll to it). Sent only after cookie consent (gtag exists only then). */
+(()=>{let sent=false;const box=document.getElementById('whop-checkout');
+const fire=how=>{if(sent||typeof window.gtag!=='function')return;sent=true;awTrack('begin_checkout',{currency:'RON',value:150,method:how,items:[{item_id:'plan_gcs7cNuzIH0az',item_name:'Ghidul complet Tesla pentru România',price:150,quantity:1}]})};
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#cumpara"],a[href="#buy"],a[href^="https://whop.com/checkout/"]'))fire('button')});
+if(box&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))fire('scroll');if(sent)io.disconnect()},{threshold:.3});io.observe(box)}})()</script></body>
 </html>
