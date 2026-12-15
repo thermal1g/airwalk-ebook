@@ -427,7 +427,7 @@ $$('.seam').forEach((sm, i) => {
 
 // ---------- chapter rail (same pattern as the programme's section rail) ----------
 {
-  const L = { start: 'Start', ghid: 'Ghidul', probleme: 'Problemele', capitole: 'Capitolele', programe: 'Programe', rasfoieste: 'Răsfoiește', rezultate: 'Rezultate', calculator: 'Calculator', oana: 'Oana', cumpara: 'Oferta', intrebari: 'Întrebări' };
+  const L = { start: 'Start', ghid: 'Cartea', probleme: 'Problemele', capitole: 'Capitolele', programe: 'Programe', rasfoieste: 'Răsfoiește', rezultate: 'Rezultate', calculator: 'Calculator', oana: 'Oana', cumpara: 'Oferta', intrebari: 'Întrebări' };
   const secs = Object.keys(L).map(id => ({ id, el: document.getElementById(id), name: L[id] })).filter(s => s.el);
   if (secs.length > 3) {
     const nav = document.createElement('div'); nav.className = 'snav'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', 'Secțiunile paginii');

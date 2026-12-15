@@ -44,7 +44,7 @@ function run() {
   const front = groups.filter(g => C.ant[g]).length, rear = groups.filter(g => C.pos[g]).length;
   back = rear > front; flip.classList.toggle('back', back);
   $$('.scdays button').forEach((b, k) => b.setAttribute('aria-pressed', k === di ? 'true' : 'false'));
-  $('.scinfo').innerHTML = `<b>${d.name}</b><ul>${d.ex.map(e => `<li><span>${e.n}</span><b>${e.s} × ${e.r}</b></li>`).join('')}</ul><p class="more">+${d.total - d.ex.length} exerciții, cu serii și repetări, în ghid · lucrezi: ${groups.map(g => N[g].toLowerCase()).join(', ')}</p>`;
+  $('.scinfo').innerHTML = `<b>${d.name}</b><ul>${d.ex.map(e => `<li><span>${e.n}</span><b>${e.s} × ${e.r}</b></li>`).join('')}</ul><p class="more">+${d.total - d.ex.length} exerciții, cu serii și repetări, în carte · lucrezi: ${groups.map(g => N[g].toLowerCase()).join(', ')}</p>`;
   $$('.scface polygon').forEach(q => q.classList.remove('on'));
   call.innerHTML = '';
   if (RM || !G()) { light(); callouts(); $('.scpct').textContent = '100%'; return; }
