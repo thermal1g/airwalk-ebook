@@ -36,6 +36,9 @@
     if (loaded) return; loaded = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments) };
+    // Consent Mode v2, basic: nothing from Google loads before Accept. Default is denied, then the visitor's Accept is passed as granted, and only then gtag.js loads.
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', GA, { anonymize_ip: true });
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA);
