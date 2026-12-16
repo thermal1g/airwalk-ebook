@@ -387,7 +387,7 @@ html[data-pal="18"]{--main:#D7FF44;--mid:#E3FF7C;--hi:#EFFFB4;--dark:#386641;--d
 <script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
 <script type="module">
 try{
- const c=window.WhopElements().checkout.create({appearance:{theme:{appearance:"dark",accentColor:"red",grayColor:"gray"},classes:{"whop-CheckoutSummaryHead":{color:"#ffffff"},"whop-CheckoutSeller":{color:"#ffffff"},"whop-CheckoutDetailsToggle":{color:"#ffffff"},"whop-CheckoutPrice":{color:"#ffffff"},"whop-CheckoutTotal":{color:"#ffffff"},"whop-CheckoutPriceContext":{color:"#e8e6e3"},"whop-CheckoutPricingDetails":{color:"#e8e6e3"},"whop-CheckoutPromoRow":{color:"#ffffff"}}},plan:"plan_DJHOV3zg8g2AN",returnUrl:"https://ebook.airwalk.ro/oana-purcaru/corpul-pe-care-il-vrei/multumim/"});
+ const c=window.WhopElements({locale:"ro"}).checkout.create({locale:"ro",appearance:{theme:{appearance:"dark",accentColor:"red",grayColor:"gray"},classes:{"whop-CheckoutSummaryHead":{color:"#ffffff"},"whop-CheckoutSeller":{color:"#ffffff"},"whop-CheckoutDetailsToggle":{color:"#ffffff"},"whop-CheckoutPrice":{color:"#ffffff"},"whop-CheckoutTotal":{color:"#ffffff"},"whop-CheckoutPriceContext":{color:"#e8e6e3"},"whop-CheckoutPricingDetails":{color:"#e8e6e3"},"whop-CheckoutPromoRow":{color:"#ffffff"}}},plan:"plan_DJHOV3zg8g2AN",returnUrl:"https://ebook.airwalk.ro/oana-purcaru/corpul-pe-care-il-vrei/multumim/"});
  c.create("checkout").mount("#whop-checkout");
 }catch(e){document.getElementById("whop-checkout").innerHTML='<p><a class="btn" href="https://whop.com/checkout/plan_DJHOV3zg8g2AN/">Cumpără cartea · 130 lei</a></p>'}
 </script>
