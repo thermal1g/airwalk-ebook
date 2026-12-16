@@ -24,7 +24,7 @@ function run() {
       const bmr = 10 * w + 6.25 * h - 5 * age + (sex === 'f' ? -161 : 5), tdee = bmr * act, def = Math.round((tdee - mid) / 10) * 10;
       o('kcheck').textContent = def > 0 ? `Corpul tău consumă acum cam ${fmt(Math.round(tdee / 10) * 10)} kcal pe zi, deci asta înseamnă un deficit de ~${fmt(def)} kcal.` : `Corpul tău consumă acum cam ${fmt(Math.round(tdee / 10) * 10)} kcal pe zi: la ținta asta mănânci cât consumi.`;
     }
-    count('prot', Math.round(t)); o('meal').textContent = `~${fmt(Math.round(t / 4))} g`;
+    count('prot', Math.round(t * 1.6)); o('meal').textContent = `~${fmt(Math.round(t * 1.6 / 4))} g`;
   }
   // body fat, US Navy (cm)
   let bf = null;
