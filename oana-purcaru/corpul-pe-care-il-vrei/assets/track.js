@@ -30,8 +30,11 @@
 
   // ---- Google Analytics 4, only after consent
   window.awTrack = () => {};
+  window.awReady = () => {};
   if (!GA) return;
-  let loaded = false;
+  let loaded = false; const pend = [];
+  // awReady(fn): runs fn once Analytics is loaded (now if already loaded, else right after the visitor clicks Accept). Never runs without consent.
+  window.awReady = fn => { if (loaded && window.gtag) { try { fn() } catch (e) {} } else pend.push(fn) };
   const load = () => {
     if (loaded) return; loaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -44,6 +47,7 @@
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA);
     document.head.appendChild(s);
     window.awTrack = (ev, p) => { gtag('event', ev, p || {}); if (window.fbq && ev === 'generate_lead') fbq('track', 'Lead'); };
+    pend.splice(0).forEach(f => { try { f() } catch (e) {} });
     if (FB) { // Meta Pixel, same consent as Analytics
       !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', FB); fbq('track', 'PageView');

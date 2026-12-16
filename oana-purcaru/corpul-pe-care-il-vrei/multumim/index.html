@@ -27,7 +27,7 @@ td{padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align
 ol.st{counter-reset:s;list-style:none;padding:0;margin-top:22px}ol.st li{counter-increment:s;position:relative;padding:0 0 18px 56px}ol.st li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--main);color:var(--onmain);font:800 16px/38px A;text-align:center}
 ol.st b{display:block;font:800 17px/1.3 A;font-stretch:108%}
 .lf{margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px}.lf a{opacity:.75}.lf a[aria-current]{opacity:1}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accdark);outline-offset:3px}</style><script>try{var p=new URLSearchParams(location.search).get("paleta")||(sessionStorage.getItem("aw_prev")==="1"&&sessionStorage.getItem("aw_pal"));if(p)document.documentElement.dataset.pal=p}catch(e){}</script><script src="../assets/track.js?v=cm2" data-ga="G-G9Q567Y9X5" data-policy="../cookie-uri/" defer></script></head><body><div class="wrap"><div class="top"><a class="brand" href="../"><b>Oana</b> Purcaru</a><a href="../">Înapoi la carte</a></div><div class="k">Cartea e a ta</div><h1>Mulțumim!</h1><p>Plata a fost confirmată. Cartea „Corpul pe care îl vrei” te așteaptă în contul tău Whop, creat automat cu emailul de la plată. Iată cum ajungi la el:</p>
+a:focus-visible,button:focus-visible{outline:3px solid var(--accdark);outline-offset:3px}</style><script>try{var p=new URLSearchParams(location.search).get("paleta")||(sessionStorage.getItem("aw_prev")==="1"&&sessionStorage.getItem("aw_pal"));if(p)document.documentElement.dataset.pal=p}catch(e){}</script><script src="../assets/track.js?v=cm3" data-ga="G-G9Q567Y9X5" data-policy="../cookie-uri/" defer></script></head><body><div class="wrap"><div class="top"><a class="brand" href="../"><b>Oana</b> Purcaru</a><a href="../">Înapoi la carte</a></div><div class="k">Cartea e a ta</div><h1>Mulțumim!</h1><p>Plata a fost confirmată. Cartea „Corpul pe care îl vrei” te așteaptă în contul tău Whop, creat automat cu emailul de la plată. Iată cum ajungi la el:</p>
 <ol class="st"><li><b>Apasă butonul de mai jos</b>Se deschide pagina de autentificare Whop. Whop este magazinul prin care primești cartea.</li>
 <li><b>Intră cu emailul folosit la plată</b>Fără parolă: Whop îți trimite un cod pe acel email. Îl introduci și ajungi direct la carte.</li>
 <li><b>Descarcă PDF-urile</b>Deschide „Corpul pe care îl vrei” și descarcă ambele versiuni: cea pentru telefon și cea A4 pentru printat. Le găsești oricând în același loc.</li></ol>
@@ -105,4 +105,16 @@ c.addEventListener('change',u);u();setTimeout(function(){c.focus()},50);
 document.addEventListener('keydown',function(e){if(!m.hidden&&e.key==='Escape')e.preventDefault()});
 b.addEventListener('click',function(){if(b.disabled)return;m.hidden=true;document.documentElement.style.overflow='';var a=document.querySelector('.cta .btn');a&&a.focus();window.awTrack&&awTrack('thankyou_popup_ack',{})});
 })();
+</script><script id='aw-purchase'>/* GA4 purchase, once per purchase, only after cookie consent (awReady runs after Accept, also if Accept comes later on this page). transaction_id: Whop receipt/payment id from the return URL if present, else a random id kept in sessionStorage. Dedupe in localStorage by transaction_id. */
+(function(){var C={cur:'RON',id:'plan_DJHOV3zg8g2AN',name:'Corpul pe care îl vrei',price:function(){return Date.now()<Date.parse('2026-12-28T08:00:00+02:00')?130:149.9}};
+var q=new URLSearchParams(location.search),st=q.get('status');if(st==='failed'||st==='canceled'||st==='processing')return;
+var tid=null,ks=['payment','payment_id','receipt_id','receipt','membership_id','membership'];
+for(var i=0;i<ks.length&&!tid;i++){var v=q.get(ks[i]);if(v&&/^[\w-]{3,80}$/.test(v))tid=v}
+function ls(f){try{return f()}catch(e){return null}}
+function go(){if(!window.awReady)return;awReady(function(){
+if(!tid){tid=ls(function(){return sessionStorage.getItem('aw_tid')});if(!tid){tid='aw_'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);ls(function(){sessionStorage.setItem('aw_tid',tid)})}}
+var key='aw_purchase_'+tid;if(ls(function(){return localStorage.getItem(key)}))return;
+ls(function(){localStorage.setItem(key,'1')});
+var v=C.price();awTrack('purchase',{transaction_id:tid,currency:C.cur,value:v,items:[{item_id:C.id,item_name:C.name,price:v,quantity:1}]})})}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
 </script></body></html>

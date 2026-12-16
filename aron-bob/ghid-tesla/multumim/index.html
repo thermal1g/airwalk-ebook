@@ -56,7 +56,7 @@ li:hover::after{transform:none}
 .awm button:disabled{background:#3a3a3a;color:#9a9a9a;cursor:not-allowed}
 .awm button:focus-visible,.awm input:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .awm-warn{margin:4px 0 16px;padding:14px;border:1px solid var(--line);border-left:3px solid var(--red);color:var(--paper);font-size:15px}.awm-warn b{display:inline;margin:0}.mailbox{margin-top:16px;padding:16px;border:1px solid var(--line);color:#D9D6D3;font-size:15px}.mailbox b{color:var(--paper)}.mbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.mbtns a{color:var(--paper);border:1px solid var(--paper);padding:10px 14px;text-decoration:none;font-weight:600}</style>
-<script src='/program/track.js?v=cm2' data-ga='G-XN7M3PVKFG' data-policy='/aron-bob/ghid-tesla/cookie-uri/'></script></head>
+<script src='/program/track.js?v=cm3' data-ga='G-XN7M3PVKFG' data-policy='/aron-bob/ghid-tesla/cookie-uri/'></script></head>
 <body>
 <div class="wrap">
  <div class="brand"><b>ARON</b>BOB</div>
@@ -96,5 +96,17 @@ b.addEventListener('click',function(){if(b.disabled)return;m.hidden=true;documen
 var s=new URLSearchParams(location.search).get('status');
 if(s==='failed'||s==='canceled')document.body.classList.add('failed');
 </script>
-<p class="lf" style="max-width:760px;margin:0 auto;padding:0 24px 40px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:#A9A5A2"><a style="color:inherit" href='/aron-bob/ghid-tesla/termeni/'>Termeni și condiții</a><a style="color:inherit" href='/aron-bob/ghid-tesla/confidentialitate/'>Politica de confidențialitate</a><a style="color:inherit" href='/aron-bob/ghid-tesla/cookie-uri/'>Politica de cookie-uri</a><a style="color:inherit" href='#' onclick='awConsent&&awConsent();return false'>Cookie-uri</a></p></body>
+<p class="lf" style="max-width:760px;margin:0 auto;padding:0 24px 40px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:#A9A5A2"><a style="color:inherit" href='/aron-bob/ghid-tesla/termeni/'>Termeni și condiții</a><a style="color:inherit" href='/aron-bob/ghid-tesla/confidentialitate/'>Politica de confidențialitate</a><a style="color:inherit" href='/aron-bob/ghid-tesla/cookie-uri/'>Politica de cookie-uri</a><a style="color:inherit" href='#' onclick='awConsent&&awConsent();return false'>Cookie-uri</a></p><script id='aw-purchase'>/* GA4 purchase, once per purchase, only after cookie consent (awReady runs after Accept, also if Accept comes later on this page). transaction_id: Whop receipt/payment id from the return URL if present, else a random id kept in sessionStorage. Dedupe in localStorage by transaction_id. */
+(function(){var C={cur:'RON',id:'plan_gcs7cNuzIH0az',name:'Ghidul complet Tesla pentru România',price:function(){return 150}};
+var q=new URLSearchParams(location.search),st=q.get('status');if(st==='failed'||st==='canceled'||st==='processing')return;
+var tid=null,ks=['payment','payment_id','receipt_id','receipt','membership_id','membership'];
+for(var i=0;i<ks.length&&!tid;i++){var v=q.get(ks[i]);if(v&&/^[\w-]{3,80}$/.test(v))tid=v}
+function ls(f){try{return f()}catch(e){return null}}
+function go(){if(!window.awReady)return;awReady(function(){
+if(!tid){tid=ls(function(){return sessionStorage.getItem('aw_tid')});if(!tid){tid='aw_'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);ls(function(){sessionStorage.setItem('aw_tid',tid)})}}
+var key='aw_purchase_'+tid;if(ls(function(){return localStorage.getItem(key)}))return;
+ls(function(){localStorage.setItem(key,'1')});
+var v=C.price();awTrack('purchase',{transaction_id:tid,currency:C.cur,value:v,items:[{item_id:C.id,item_name:C.name,price:v,quantity:1}]})})}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+</script></body>
 </html>
