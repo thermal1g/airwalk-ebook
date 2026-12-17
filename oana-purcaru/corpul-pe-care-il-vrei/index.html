@@ -328,7 +328,7 @@ html[data-pal="18"]{--main:#D7FF44;--mid:#E3FF7C;--hi:#EFFFB4;--dark:#386641;--d
         <li><svg class="tri b" viewBox="0 0 20 18" aria-hidden="true"><path d="M10 1.5L18.5 16.5H1.5Z"/></svg><span><b>Fișele exercițiilor</b> fiecare exercițiu cu imaginea de start și de final, mușchii lucrați și indicații</span></li>
       </ul>
     </div>
-    <div class="ck ckw" aria-label="Formular de plată"><div id="whop-checkout"></div><p class="cksm">Plata este procesată de Whop. Primești cartea imediat, pe email și în contul tău Whop.</p></div>
+    <div class="ck ckw" aria-label="Formular de plată"><p class="ckpay" style="margin:0 0 14px;text-align:center;font-weight:700;font-size:18px;color:#fff">Plătești 130 lei, o singură dată.</p><div id="whop-checkout"></div><p class="cksm">Plata este procesată de Whop. Primești cartea imediat, pe email și în contul tău Whop.</p></div>
   </div>
 </section>
 
@@ -387,7 +387,7 @@ html[data-pal="18"]{--main:#D7FF44;--mid:#E3FF7C;--hi:#EFFFB4;--dark:#386641;--d
 <script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements></script>
 <script type="module">
 try{
- const c=window.WhopElements({locale:"ro"}).checkout.create({locale:"ro",appearance:{theme:{appearance:"dark",accentColor:"red",grayColor:"gray"},classes:{"whop-CheckoutSummaryHead":{color:"#ffffff"},"whop-CheckoutSeller":{color:"#ffffff"},"whop-CheckoutDetailsToggle":{color:"#ffffff"},"whop-CheckoutPrice":{color:"#ffffff"},"whop-CheckoutTotal":{color:"#ffffff"},"whop-CheckoutPriceContext":{color:"#e8e6e3"},"whop-CheckoutPricingDetails":{color:"#e8e6e3"},"whop-CheckoutPromoRow":{color:"#ffffff"}}},plan:"plan_DJHOV3zg8g2AN",returnUrl:"https://ebook.airwalk.ro/oana-purcaru/corpul-pe-care-il-vrei/multumim/"});
+ const c=window.WhopElements({locale:"ro"}).checkout.create({locale:"ro",appearance:{theme:{appearance:"dark",accentColor:"red",grayColor:"gray"},classes:{"whop-CheckoutSummaryHead":{color:"#ffffff"},"whop-CheckoutSeller":{color:"#ffffff"},"whop-CheckoutDetailsToggle":{color:"#ffffff"},"whop-CheckoutPrice":{color:"#ffffff"},"whop-CheckoutTotal":{color:"#ffffff"},"whop-CheckoutPriceContext":{color:"#e8e6e3"},"whop-CheckoutPricingDetails":{color:"#e8e6e3"},"whop-CheckoutPromoRow":{color:"#ffffff"},"whop-CheckoutPayButton":{backgroundColor:"#C9184A",color:"#ffffff",fontWeight:"700",fontSize:"17px"},"whop-CheckoutCompanyPurchase":{display:"none"}}},plan:"plan_DJHOV3zg8g2AN",returnUrl:"https://ebook.airwalk.ro/oana-purcaru/corpul-pe-care-il-vrei/multumim/"});
  c.create("checkout").mount("#whop-checkout");
 }catch(e){document.getElementById("whop-checkout").innerHTML='<p><a class="btn" href="https://whop.com/checkout/plan_DJHOV3zg8g2AN/">Cumpără cartea · 130 lei</a></p>'}
 </script>
