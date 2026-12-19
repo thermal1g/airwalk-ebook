@@ -73,7 +73,7 @@
     d.querySelector('.y').onclick = () => { store.set('aw_consent', 'yes2'); persist(); d.remove(); load(); };
     d.querySelector('.n').onclick = () => {
       const was = store.get('aw_consent'); store.set('aw_consent', 'no'); try { localStorage.removeItem('aw_src') } catch (e) {} d.remove();
-      if (was === 'yes2') { document.cookie.split(';').forEach(c => { const n = c.split('=')[0].trim(); if (/^(_ga|_fbp|_fbc)/.test(n)) document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.' + location.hostname.replace(/^www\./, ''); }); location.reload(); }
+      if (was === 'yes2') { document.cookie.split(';').forEach(c => { const n = c.split('=')[0].trim(); if (/^(_ga|_fbp|_fbc|_ttp|_tt_)/.test(n)) document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.' + location.hostname.replace(/^www\./, ''); }); location.reload(); }
     };
     document.body.appendChild(d);
   };
