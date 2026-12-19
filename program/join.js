@@ -32,6 +32,7 @@ $$('.cr').forEach(li => {
 });
 // form
 const form = $('#jf'), err = $('.ferr'), okBox = $('.jok');
+let started = false; form.addEventListener('focusin', () => { if (!started) { started = true; window.awTrack && window.awTrack('form_start', { form: 'aplicare' }) } });
 form.addEventListener('submit', async e => {
   e.preventDefault(); err.textContent = '';
   if (!form.checkValidity()) { form.classList.add('tried'); const bad = $(':invalid', form); bad && bad.focus(); return; }
